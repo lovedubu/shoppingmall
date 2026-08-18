@@ -1,0 +1,38 @@
+.login-button {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav-section{
+  display: flex;
+  justify-content: center;
+}
+
+.menu-list {
+  display: flex;
+  list-style-type: none;
+}
+
+.menu-list li{
+  padding: 10px;
+}
+
+.menu-area {
+  display: flex;
+  justify-content: center;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 200px;
+  padding: 8px 4px;
+}
+
+
+.search-box svg {
+  font-size: 14px;
+  color: #222;
+}
