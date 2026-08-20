@@ -11,7 +11,7 @@ const ProductAll = () => {
     const getProducts = async () => {
         const searchQuery = query.get('q')
 
-        let url = `http://localhost:4000/products`
+        let url = `https://my-json-server.typicode.com/lovedubu/shoppingmall`
 
         const response = await fetch(url)
         const data = await response.json()
