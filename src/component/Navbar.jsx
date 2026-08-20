@@ -1,17 +1,17 @@
 import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faUser } from '@fortawesome/free-solid-svg-icons'
-import {faSearch} from '@fortawesome/free-solid-svg-icons'
+import { faUser, faSearch } from '@fortawesome/free-solid-svg-icons'
+import { Link } from 'react-router-dom'
 
 const Navbar = () => {
   const menuList = ["여성", "Divided", "남성", "신생아 / 유아", "아동", "H&M home"]
 
   return (
     <div>
-      <div className="login-button">
+      <Link to="/login" className="login-button">
         <FontAwesomeIcon icon={faUser} />
         <div>로그인</div>
-      </div>
+      </Link>
 
       <div className="nav-section">
         <img
@@ -27,10 +27,9 @@ const Navbar = () => {
           ))}
         </ul>
 
-
         <div className="search-box">
-          <FontAwesomeIcon icon={faSearch}/>
-          <input type="text" placeholder="검색"/>
+          <FontAwesomeIcon icon={faSearch} />
+          <input type="text" placeholder="검색" />
         </div>
       </div>
     </div>
