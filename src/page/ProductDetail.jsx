@@ -1,73 +1,81 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { Container, Row, Col, Button } from 'react-bootstrap'
+import { Container, Row, Col } from 'react-bootstrap'
+import data from '../data/db.json'
 
 const ProductDetail = () => {
-  let { id } = useParams()
-  const [product, setProduct] = useState(null)
-  const [selectedSize, setSelectedSize] = useState('')
+    const { id } = useParams()
 
-  const getProductDetail = async () => {
-    let url = `https://my-json-server.typicode.com/lovedubu/shoppingmall`
-    let response = await fetch(url)
-    let data = await response.json()
-    setProduct(data)
-  }
+    const [product, setProduct] = useState(null)
+    const [selectedSize, setSelectedSize] = useState('')
 
-  useEffect(() => {
-    getProductDetail()
-  }, [id])
+    useEffect(() => {
+        const selectedProduct = data.products.find(
+            (item) => item.id === Number(id)
+        )
 
-  if (!product) {
-    return <div>Loading...</div>
-  }
+        setProduct(selectedProduct)
+    }, [id])
 
-  return (
-    <Container className="product-detail">
-      <Row>
-        {/* 상품 이미지 */}
-        <Col md={7} className="product-detail-img">
-          <img src={product.img} alt={product.title} />
-        </Col>
+    if (!product) {
+        return <div>Loading...</div>
+    }
 
-        {/* 상품 정보 */}
-        <Col md={5} className="product-info">
+    return (
+        <Container className="product-detail">
+            <Row>
 
-          <div className="product-badge">
-            {product.choice && <span>Choice</span>}
-            {product.new && <span>New</span>}
-          </div>
+                <Col md={7} className="product-detail-img">
+                    <img
+                        src={product.img}
+                        alt={product.title}
+                    />
+                </Col>
 
-          <h1>{product.title}</h1>
+                <Col md={5} className="product-info">
 
-          <h2>₩{product.price.toLocaleString()}</h2>
+                    <div className="product-badge">
+                        {product.choice && <span>Choice</span>}
+                        {product.new && <span>New</span>}
+                    </div>
 
-          <hr />
+                    <h1>{product.title}</h1>
 
-          <div className="size-section">
-            <h5>Size</h5>
+                    <h2>
+                        ₩{product.price.toLocaleString()}
+                    </h2>
 
-            <div className="size-list">
-              {product.size.map((size) => (
-                <button
-                  key={size}
-                  className={selectedSize === size ? 'selected' : ''}
-                  onClick={() => setSelectedSize(size)}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
-          </div>
+                    <hr />
 
-          <button className="add-cart">
-            ADD TO BAG
-          </button>
+                    <div className="size-section">
+                        <h5>Size</h5>
 
-        </Col>
-      </Row>
-    </Container>
-  )
+                        <div className="size-list">
+                            {product.size.map((size) => (
+                                <button
+                                    key={size}
+                                    className={
+                                        selectedSize === size
+                                            ? 'selected'
+                                            : ''
+                                    }
+                                    onClick={() => setSelectedSize(size)}
+                                >
+                                    {size}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <button className="add-cart">
+                        ADD TO BAG
+                    </button>
+
+                </Col>
+
+            </Row>
+        </Container>
+    )
 }
 
 export default ProductDetail
